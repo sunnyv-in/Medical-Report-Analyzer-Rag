@@ -1,0 +1,222 @@
+MEDICAL REPORT ANALYZER USING RAG (RESEARCH ONLY)
+IIMTU Biothon 2026 — Problem 01
+Team Members: Sunny, Abhijeet, Ankush, Nikhil
+
+======================================================================
+1. PROJECT NAME, PROBLEM STATEMENT, AND INTENDED AUDIENCE
+======================================================================
+Project Name:
+Medical Report Analyzer Using RAG (Research Only)
+
+Problem Statement:
+Complete blood count (CBC) lab reports use short technical abbreviations
+such as RBC, WBC, PLT, HGB, HCT, and MCV that confuse everyday readers.
+Generic AI chatbots can invent medical claims, confuse terms, or give
+unsafe clinical advice without citing where an explanation came from.
+
+Intended Audience:
+- Students, researchers, and demo judges reviewing how retrieval-augmented
+  generation (RAG) explains lab terminology safely.
+- Everyday learners trying to understand what standard CBC terms mean in
+  plain English without receiving diagnoses or treatment advice.
+
+======================================================================
+2. WORKING FEATURES VERIFIED IN THE FINAL BUILD
+======================================================================
+- Fictional CBC Sample Report Main Screen:
+  Displays six selectable CBC rows (RBC, WBC, PLT, HGB, HCT, MCV) with
+  synthetic values and units, an explicit "Fictional Sample • Research Only"
+  badge, and no patient names, uploads, clinical flags, or diagnoses.
+- Term-ID Resolution Independent of Row Order:
+  Clicking a row sends only the stable term ID (such as "hct" or "hgb")
+  to POST /api/explain. Term lookup resolves abbreviations, full names,
+  extra spaces, and lowercase input regardless of table row position or
+  fictional numerical values.
+- MedExplain AI UI + MediLens Account, Dashboard Graphs & Tracking:
+  Uses the MedExplain AI Tailwind UI (3-zone sticky top bar, workspace
+  sidebar, light/dark mode, text-size scaling, SVG Dashboard graphs
+  for Active Report Metrics, Term Coverage Donut, and Recorded Reports
+  Breakdown, BloodComponentIllustration SVGs, SpeechPlayer audio playback,
+  Knowledge Center & Quiz, RAG Pipeline Trace Runner, and AI Research
+  Assistant) combined with MediLens-style User Login/Registration,
+  user-scoped Recorded Reports tracking, and PDF/Image upload.
+- Multi-Key & Multi-Provider AI Router:
+  Supports Gemini multi-key rotation (GEMINI_API_KEY, _2, _3) plus
+  optional Groq, OpenRouter, and OpenAI fallback in .env, automatically
+  falling back to verified "Source definition" if credentials are absent
+  or rate-limited.
+- Synthetic Report Upload (PDF, Image, Text), Paste & Privacy Shield:
+  Includes the preloaded fictional CBC sample plus "Upload Report
+  (PDF / Image / TXT)", "Paste Report Text", "Download Sample .txt", and
+  "Reset Default Sample" controls. Extracts text-based PDFs locally via
+  unpdf and uses Gemini Vision (inlineData) for report images and scanned
+  PDFs when GEMINI_API_KEY is configured. Strips personal identifiers
+  automatically, flags unverified terms as "No verified source available",
+  and provides an "Explain All Terms" easy-word summary without diagnoses.
+- Source-Grounded Multilingual Explanation Panel:
+  Shows the selected abbreviation, expanded full name, a one-sentence
+  plain-language definition in English, Hindi, Punjabi, Bengali, Tamil,
+  or Spanish, the active generation mode badge ("Source definition",
+  "AI explanation", or "No verified source available"), and a
+  "Show source" / "Hide source" toggle revealing the verified MedlinePlus
+  passage, publisher, page title, and clickable URL.
+- Accessible & Responsive Interface:
+  Side-by-side report and explanation cards on desktop, stacked vertical
+  layout on narrow mobile screens (<= 820px), visible selection highlight,
+  and keyboard-only navigation (Tab, ArrowUp, ArrowDown, Enter, Space).
+- Concurrency & Recovery Handling:
+  Clears previous explanations on row change, aborts and ignores stale
+  in-flight responses (e.g., delayed HCT never overwrites HGB), and shows
+  a working "Retry" button if the local API disconnects and reconnects.
+- Automatic Port Selection & One-Command Startup:
+  "npm start" builds the React + Vite frontend and launches the Node
+  server on port 5185 if free, or automatically selects the next free
+  port on localhost.
+
+======================================================================
+3. USER JOURNEY FROM SELECTING A REPORT TERM TO VERIFYING ITS SOURCE
+======================================================================
+1. The judge opens the main screen showing the clearly labeled fictional
+   Complete Blood Count (CBC) table with six rows.
+2. The judge clicks an unfamiliar term such as HCT (or navigates to it
+   with the keyboard and presses Enter).
+3. The browser sends only { termId: "hct" } to the local Node API.
+4. The explanation panel appears beside the table (or below it on
+   mobile) with the heading "Hematocrit", a one-sentence plain-English
+   definition, and a mode badge ("Source definition" or "AI explanation").
+5. The judge clicks "Show source" to inspect the exact verified passage
+   from MedlinePlus ("Hematocrit, the amount of whole blood that is made
+   up of red blood cells."), the publisher, page title, and URL.
+6. The judge can switch to HGB or any other row, or change fictional
+   values in the report data without changing any term definition.
+
+======================================================================
+4. HOW RETRIEVAL, GENERATION, VALIDATION, CITATIONS, AND FALLBACK WORK
+======================================================================
+- Retrieval:
+  The Node backend loads the local JSON source index (data/source-index.json)
+  and matches the requested term ID or alias cleanly. Unknown terms,
+  missing passages, and diagnosis/treatment queries are blocked before any
+  model call and return "No verified source available".
+- Generation:
+  When a live API key (GEMINI_API_KEY or OPENAI_API_KEY) is configured in
+  server environment variables (.env), the server sends ONLY the matched
+  term name and its verified MedlinePlus passage to the model, asking for
+  one short sentence for a college student. API keys never reach the browser.
+- Validation:
+  Before accepting an "AI explanation", the server checks that the reply
+  is a single short sentence, contains no URLs or links, contains no
+  medical advice or diagnosis language, names the requested term rather
+  than another CBC test, and matches the core meaning of the verified
+  passage.
+- Citations:
+  The server always attaches the publisher, page title, passage, and URL
+  directly from the verified local source record. The model never supplies
+  or modifies the citation URL.
+- Fallback:
+  If the API key is missing, the provider times out, returns HTTP 429
+  (rate limit) or another error, or fails validation, the server returns
+  the reviewed definition from the local index labeled "Source definition".
+
+======================================================================
+5. SYNTHETIC DATA PROVENANCE AND EXACT PUBLIC SOURCE URL
+======================================================================
+- Synthetic Sample Report:
+  Stored in data/sample-report.json. All six numeric values (RBC 4.7
+  million/uL, WBC 6.4 thousand/uL, PLT 245 thousand/uL, HGB 14.2 g/dL,
+  HCT 42.5 %, MCV 89.0 fL) are fictional values created strictly for
+  educational display. No real patient records, identifiers, or clinical
+  abnormal flags are included.
+- Verified Public Reference:
+  Publisher: MedlinePlus, National Library of Medicine (National
+             Institutes of Health)
+  Page Title: Complete Blood Count (CBC): MedlinePlus Medical Test
+  Exact URL:  https://medlineplus.gov/lab-tests/complete-blood-count-cbc/
+  Supporting passages for all six terms were retrieved directly from this
+  page and saved verbatim in data/source-index.json.
+
+======================================================================
+6. ACTUAL TEST RESULTS, LIVE MODEL STATUS, AND KNOWN LIMITATIONS
+======================================================================
+Verified Build & Automated Test Results:
+- Production Build ("npm run build"):
+  Passed. Vite built dist/index.html, CSS, and JS bundles in 629 ms with
+  0 errors.
+- Automated Test Suite ("npm test" — 22 passed, 0 failed):
+  * Auth, Assistant & MedExplain AI UI integration tests (register, login,
+    demo sign-in, user-scoped Recorded Reports, diagnostic guardrail in
+    AI Assistant, theme/text-size, search filter, bookmarks, SpeechPlayer,
+    Dashboard, Live RAG Pipeline Trace, and 4/4 Knowledge Quiz): Passed.
+  * PDF & image upload checks (local unpdf text PDF extraction + PII
+    stripping, plus simulated Gemini Vision image extraction): Passed.
+  * Multi-key Gemini 429 rotation & Report Dashboard CRUD API: Passed.
+  * Upload & summary checks (PII stripping, .txt/.csv parsing, unsupported
+    term flagging, and Hindi full-report summary): Passed.
+  * Multilingual checks (all 6 CBC terms across English, Hindi, Punjabi,
+    Bengali, Tamil, and Spanish plus script validation fallback): Passed.
+  * Phase 1 API & sample check (HCT retrieval and MedlinePlus URL): Passed.
+  * Phase 2 all 6 terms, lowercase, extra spaces, reordered rows, and
+    unknown term rejection: Passed.
+  * Phase 3 simulated RAG tests (valid grounded AI response, missing key,
+    timeout, 429 rate limit, wrong-term answer, invented link, medical
+    advice rejection, and zero LLM calls for unknown/diagnosis/no-passage
+    queries): Passed.
+  * Phase 4 React DOM + jsdom tests (clicking all 6 rows, Show/Hide
+    source toggle, ArrowDown/Enter keyboard navigation, delayed HCT + fast
+    HGB race condition check, API disconnect + Retry recovery, mobile CSS
+    breakpoint check): Passed.
+  * Phase 5 fictional numeric change test (changing report values leaves
+    explanations unchanged): Passed.
+- Live Server Verification ("npm start"):
+  Passed over HTTP against the restarted production build on
+  http://localhost:5185. Index HTML, /api/health, /api/report (6 rows),
+  and /api/explain returned 200 OK with "Source definition".
+
+Live Model Status:
+- Live AI explanation mode is ACTIVE via Google Gemini (gemini-3.5-flash-lite)
+  using the server-side .env credentials (verified live on HCT and HGB in
+  English and HCT in Hindi returning mode "AI explanation").
+- Source-only fallback mode also remains active when Force Source-Only Mode
+  is toggled or when any provider fails/rate-limits/times out.
+
+Pending / Known Limitations:
+- Pending: Automated Google Chrome browser check (Chrome remote debugging
+  DevToolsActivePort was unavailable on the test machine, so live visual
+  and browser console inspection must be verified manually in Chrome).
+- Pending: Human teammate review comparing each of the six definitions in
+  data/source-index.json against the MedlinePlus webpage.
+- Scope limitation: Intentionally covers only the six CBC terms from the
+  sample report; arbitrary report uploads and clinical interpretation are
+  excluded by design for research safety.
+
+======================================================================
+7. 90-SECOND DEMO SCRIPT DIVIDED AMONG FOUR TEAMMATES
+======================================================================
+[0:00 - 0:20] Sunny — Problem & Safety Framing
+"Hi judges, we are Sunny, Abhijeet, Ankush, and Nikhil, presenting Problem
+01: Medical Report Analyzer Using RAG, built strictly for research and
+education. Patients often see unfamiliar CBC abbreviations like HCT or
+MCV, while generic chatbots can hallucinate or give unsafe advice. On
+screen is our clearly labeled fictional CBC report—no real patient data,
+no flags, and no diagnoses."
+
+[0:20 - 0:45] Abhijeet — First Interaction & Evidence Inspection
+"Let me click HCT—or navigate with the keyboard and press Enter. Notice
+the app sends only the term ID to our Node backend, clears any older
+card immediately, and displays 'Hematocrit' with a plain one-sentence
+definition. Clicking 'Show source' reveals the exact supporting passage,
+publisher, title, and link from MedlinePlus."
+
+[0:45 - 1:10] Ankush — Grounded RAG, Validation & Safe Fallback
+"Under the hood, our RAG pipeline retrieves only the verified MedlinePlus
+passage and sends only the term and passage to the server-side model.
+Before displaying 'AI explanation', our validator rejects multiple
+sentences, invented URLs, wrong-term answers, or medical advice. Whenever
+a model key is missing, times out, or fails checks, it safely falls back
+to our reviewed 'Source definition' with the server-owned citation."
+
+[1:10 - 1:30] Nikhil — Complete Coverage, Robustness & Wrap-Up
+"All six CBC terms—RBC, WBC, PLT, HGB, HCT, and MCV—work identically on
+desktop and mobile, regardless of row order or fictional numeric values.
+If a slow request finishes late or the API briefly drops, stale replies
+are ignored and Retry recovers cleanly. Thank you!"

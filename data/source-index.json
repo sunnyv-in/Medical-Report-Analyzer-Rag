@@ -1,0 +1,130 @@
+{
+  "terms": [
+    {
+      "id": "rbc",
+      "abbreviation": "RBC",
+      "fullName": "Red blood cells",
+      "aliases": ["rbc", "red blood cell", "red blood cells"],
+      "reviewedDefinition": "Red blood cells (RBC) carry oxygen from your lungs to the rest of your body.",
+      "reviewedTranslations": {
+        "en": "Red blood cells (RBC) carry oxygen from your lungs to the rest of your body.",
+        "hi": "लाल रक्त कोशिकाएं (RBC) आपके फेफड़ों से शरीर के बाकी हिस्सों तक ऑक्सीजन पहुंचाती हैं।",
+        "pa": "ਲਾਲ ਰਕਤ ਕੋਸ਼ਿਕਾਵਾਂ (RBC) ਤੁਹਾਡੇ ਫੇਫੜਿਆਂ ਤੋਂ ਸਰੀਰ ਦੇ ਬਾਕੀ ਹਿੱਸਿਆਂ ਤੱਕ ਆਕਸੀਜਨ ਪਹੁੰਚਾਉਂਦੀਆਂ ਹਨ।",
+        "bn": "লোহিত রক্তকণিকা (RBC) আপনার ফুসফুস থেকে শরীরের বাকি অংশে অক্সিজেন পৌঁছে দেয়।",
+        "ta": "சிவப்பு இரத்த அணுக்கள் (RBC) உங்கள் நுரையீரலில் இருந்து உடலின் மற்ற பகுதிகளுக்கு ஆக்ஸிஜனை எடுத்துச் செல்கின்றன.",
+        "es": "Los glóbulos rojos (RBC) transportan oxígeno desde los pulmones hacia el resto del cuerpo."
+      },
+      "source": {
+        "passage": "Red blood cells, which carry oxygen from your lungs to the rest of your body.",
+        "publisher": "MedlinePlus, National Library of Medicine (National Institutes of Health)",
+        "pageTitle": "Complete Blood Count (CBC): MedlinePlus Medical Test",
+        "url": "https://medlineplus.gov/lab-tests/complete-blood-count-cbc/"
+      }
+    },
+    {
+      "id": "wbc",
+      "abbreviation": "WBC",
+      "fullName": "White blood cells",
+      "aliases": ["wbc", "white blood cell", "white blood cells"],
+      "reviewedDefinition": "White blood cells (WBC) fight infections and other diseases in your body.",
+      "reviewedTranslations": {
+        "en": "White blood cells (WBC) fight infections and other diseases in your body.",
+        "hi": "श्वेत रक्त कोशिकाएं (WBC) आपके शरीर में संक्रमण और अन्य बीमारियों से लड़ती हैं।",
+        "pa": "ਚਿੱਟੀਆਂ ਰਕਤ ਕੋਸ਼ਿਕਾਵਾਂ (WBC) ਤੁਹਾਡੇ ਸਰੀਰ ਵਿੱਚ ਇਨਫੈਕਸ਼ਨ ਅਤੇ ਹੋਰ ਬਿਮਾਰੀਆਂ ਨਾਲ ਲੜਦੀਆਂ ਹਨ।",
+        "bn": "শ্বেত রক্তকণিকা (WBC) আপনার শরীরের সংক্রমণ এবং অন্যান্য রোগের বিরুদ্ধে লড়াই করে।",
+        "ta": "வெள்ளை இரத்த அணுக்கள் (WBC) உங்கள் உடலில் ஏற்படும் தொற்றுகள் மற்றும் பிற நோய்களை எதிர்த்துப் போராடுகின்றன.",
+        "es": "Los glóbulos blancos (WBC) combaten las infecciones y otras enfermedades en el cuerpo."
+      },
+      "source": {
+        "passage": "White blood cells, which fight infections and other diseases.",
+        "publisher": "MedlinePlus, National Library of Medicine (National Institutes of Health)",
+        "pageTitle": "Complete Blood Count (CBC): MedlinePlus Medical Test",
+        "url": "https://medlineplus.gov/lab-tests/complete-blood-count-cbc/"
+      }
+    },
+    {
+      "id": "plt",
+      "abbreviation": "PLT",
+      "fullName": "Platelets",
+      "aliases": ["plt", "platelet", "platelets"],
+      "reviewedDefinition": "Platelets (PLT) help stop bleeding by helping your blood to clot.",
+      "reviewedTranslations": {
+        "en": "Platelets (PLT) help stop bleeding by helping your blood to clot.",
+        "hi": "प्लेटलेट्स (PLT) रक्त का थक्का जमाकर खून बहने से रोकने में मदद करते हैं।",
+        "pa": "ਪਲੇਟਲੈਟਸ (PLT) ਖੂਨ ਦਾ ਥੱਕਾ ਜਮਾ ਕੇ ਖੂਨ ਵਗਣ ਨੂੰ ਰੋਕਣ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਨ।",
+        "bn": "প্লেটলেট (PLT) রক্ত জমাট বাঁধতে সাহায্য করে রক্তপাত বন্ধ করতে সহায়তা করে।",
+        "ta": "பிளேட்லெட்டுகள் (PLT) இரத்தம் உறைய உதவுவதன் மூலம் இரத்தப்போக்கை நிறுத்த உதவுகின்றன.",
+        "es": "Las plaquetas (PLT) ayudan a detener el sangrado al facilitar la coagulación de la sangre."
+      },
+      "source": {
+        "passage": "Platelets, which stop bleeding by helping your blood to clot.",
+        "publisher": "MedlinePlus, National Library of Medicine (National Institutes of Health)",
+        "pageTitle": "Complete Blood Count (CBC): MedlinePlus Medical Test",
+        "url": "https://medlineplus.gov/lab-tests/complete-blood-count-cbc/"
+      }
+    },
+    {
+      "id": "hgb",
+      "abbreviation": "HGB",
+      "fullName": "Hemoglobin",
+      "aliases": ["hgb", "hb", "hemoglobin"],
+      "reviewedDefinition": "Hemoglobin (HGB) is an iron-rich protein in red blood cells that carries oxygen from your lungs to the rest of your body.",
+      "reviewedTranslations": {
+        "en": "Hemoglobin (HGB) is an iron-rich protein in red blood cells that carries oxygen from your lungs to the rest of your body.",
+        "hi": "हीमोग्लोबिन (HGB) लाल रक्त कोशिकाओं में पाया जाने वाला आयरन युक्त प्रोटीन है जो फेफड़ों से पूरे शरीर में ऑक्सीजन ले जाता है।",
+        "pa": "ਹੀਮੋਗਲੋਬਿਨ (HGB) ਲਾਲ ਰਕਤ ਕੋਸ਼ਿਕਾਵਾਂ ਵਿੱਚ ਮੌਜੂਦ ਆਇਰਨ ਵਾਲਾ ਪ੍ਰੋਟੀਨ ਹੈ ਜੋ ਫੇਫੜਿਆਂ ਤੋਂ ਪੂਰੇ ਸਰੀਰ ਵਿੱਚ ਆਕਸੀਜਨ ਲੈ ਜਾਂਦਾ ਹੈ।",
+        "bn": "হিমোগ্লোবিন (HGB) হলো লোহিত রক্তকণিকায় থাকা আয়রনসমৃদ্ধ প্রোটিন যা ফুসফুস থেকে শরীরের বাকি অংশে অক্সিজেন বহন করে।",
+        "ta": "ஹீமோகுளோபின் (HGB) என்பது சிவப்பு இரத்த அணுக்களில் உள்ள இரும்புச்சத்து நிறைந்த புரதம் ஆகும்; இது நுரையீரலில் இருந்து உடலின் மற்ற பகுதிகளுக்கு ஆக்ஸிஜனை எடுத்துச் செல்கிறது.",
+        "es": "La hemoglobina (HGB) es una proteína rica en hierro en los glóbulos rojos que lleva oxígeno de los pulmones al resto del cuerpo."
+      },
+      "source": {
+        "passage": "Hemoglobin, an iron-rich protein in red blood cells that carries oxygen from your lungs to the rest of your body.",
+        "publisher": "MedlinePlus, National Library of Medicine (National Institutes of Health)",
+        "pageTitle": "Complete Blood Count (CBC): MedlinePlus Medical Test",
+        "url": "https://medlineplus.gov/lab-tests/complete-blood-count-cbc/"
+      }
+    },
+    {
+      "id": "hct",
+      "abbreviation": "HCT",
+      "fullName": "Hematocrit",
+      "aliases": ["hct", "hematocrit"],
+      "reviewedDefinition": "Hematocrit (HCT) is the amount of whole blood that is made up of red blood cells.",
+      "reviewedTranslations": {
+        "en": "Hematocrit (HCT) is the amount of whole blood that is made up of red blood cells.",
+        "hi": "हेमाटोक्रिट (HCT) बताता है कि आपके पूरे रक्त का कितना हिस्सा लाल रक्त कोशिकाओं से बना है।",
+        "pa": "ਹੀਮਾਟੋਕ੍ਰਿਟ (HCT) ਦੱਸਦਾ ਹੈ ਕਿ ਤੁਹਾਡੇ ਪੂਰੇ ਖੂਨ ਦਾ ਕਿੰਨਾ ਹਿੱਸਾ ਲਾਲ ਰਕਤ ਕੋਸ਼ਿਕਾਵਾਂ ਤੋਂ ਬਣਿਆ ਹੈ।",
+        "bn": "হেমাটোক্রিট (HCT) হলো আপনার সম্পূর্ণ রক্তের সেই অংশ যা লোহিত রক্তকণিকা দিয়ে গঠিত।",
+        "ta": "ஹெமாடோக்ரிட் (HCT) என்பது உங்கள் முழு இரத்தத்தில் சிவப்பு இரத்த அணுக்கள் எவ்வளவு உள்ளன என்பதைக் குறிக்கிறது.",
+        "es": "El hematocrito (HCT) es la proporción de sangre total que está compuesta por glóbulos rojos."
+      },
+      "source": {
+        "passage": "Hematocrit, the amount of whole blood that is made up of red blood cells.",
+        "publisher": "MedlinePlus, National Library of Medicine (National Institutes of Health)",
+        "pageTitle": "Complete Blood Count (CBC): MedlinePlus Medical Test",
+        "url": "https://medlineplus.gov/lab-tests/complete-blood-count-cbc/"
+      }
+    },
+    {
+      "id": "mcv",
+      "abbreviation": "MCV",
+      "fullName": "Mean corpuscular volume",
+      "aliases": ["mcv", "mean corpuscular volume"],
+      "reviewedDefinition": "Mean corpuscular volume (MCV) measures the average size of your red blood cells.",
+      "reviewedTranslations": {
+        "en": "Mean corpuscular volume (MCV) measures the average size of your red blood cells.",
+        "hi": "मीन कॉर्पस्कुलर वॉल्यूम (MCV) आपकी लाल रक्त कोशिकाओं के औसत आकार को मापता है।",
+        "pa": "ਮੀਨ ਕੌਰਪਸਕੂਲਰ ਵਾਲੀਅਮ (MCV) ਤੁਹਾਡੀਆਂ ਲਾਲ ਰਕਤ ਕੋਸ਼ਿਕਾਵਾਂ ਦੇ ਔਸਤ ਆਕਾਰ ਨੂੰ ਮਾਪਦਾ ਹੈ।",
+        "bn": "মিন কর্পাসকুলার ভলিউম (MCV) আপনার লোহিত রক্তকণিকার গড় আকার পরিমাপ করে।",
+        "ta": "மீன் கார்பஸ்குலர் வால்யூம் (MCV) உங்கள் சிவப்பு இரத்த அணுக்களின் சராசரி அளவை அளவிடுகிறது.",
+        "es": "El volumen corpuscular medio (MCV) mide el tamaño promedio de los glóbulos rojos."
+      },
+      "source": {
+        "passage": "Mean corpuscular volume (MCV), the average size of your red blood cells.",
+        "publisher": "MedlinePlus, National Library of Medicine (National Institutes of Health)",
+        "pageTitle": "Complete Blood Count (CBC): MedlinePlus Medical Test",
+        "url": "https://medlineplus.gov/lab-tests/complete-blood-count-cbc/"
+      }
+    }
+  ]
+}

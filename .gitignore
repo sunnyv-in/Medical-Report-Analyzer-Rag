@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+*.log
+data/users.json
+data/report-history.json

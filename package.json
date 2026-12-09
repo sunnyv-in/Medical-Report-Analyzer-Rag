@@ -1,0 +1,28 @@
+{
+  "name": "medical-report-analyzer-rag",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Problem 01: Medical Report Analyzer Using RAG (research only) — IIMTU Biothon 2026",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "build": "vite build",
+    "prestart": "vite build",
+    "start": "node server/index.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "lucide-react": "^1.89.0",
+    "motion": "^15.0.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.3.5",
+    "unpdf": "^3.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^31.0.1",
+    "vite": "^6.0.0"
+  }
+}

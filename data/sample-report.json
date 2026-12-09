@@ -1,0 +1,49 @@
+{
+  "reportTitle": "Complete Blood Count (CBC) — Fictional Sample Report",
+  "reportBadge": "Fictional Sample • Research Only",
+  "disclaimer": "Synthetic laboratory report for educational and research demonstration only. Contains no real patient data, clinical flags, diagnoses, or treatment recommendations.",
+  "rows": [
+    {
+      "termId": "rbc",
+      "symbol": "RBC",
+      "name": "Red blood cells",
+      "value": "4.7",
+      "unit": "million/µL"
+    },
+    {
+      "termId": "wbc",
+      "symbol": "WBC",
+      "name": "White blood cells",
+      "value": "6.4",
+      "unit": "thousand/µL"
+    },
+    {
+      "termId": "plt",
+      "symbol": "PLT",
+      "name": "Platelets",
+      "value": "245",
+      "unit": "thousand/µL"
+    },
+    {
+      "termId": "hgb",
+      "symbol": "HGB",
+      "name": "Hemoglobin",
+      "value": "14.2",
+      "unit": "g/dL"
+    },
+    {
+      "termId": "hct",
+      "symbol": "HCT",
+      "name": "Hematocrit",
+      "value": "42.5",
+      "unit": "%"
+    },
+    {
+      "termId": "mcv",
+      "symbol": "MCV",
+      "name": "Mean corpuscular volume",
+      "value": "89.0",
+      "unit": "fL"
+    }
+  ]
+}
